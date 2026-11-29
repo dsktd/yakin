@@ -1,0 +1,11 @@
+{
+    "id": "yakinProfile",
+    "name": "yakin profile",
+    "description": "Shows yakin's active profile in the bar; click toggles the quick menu",
+    "version": "1.0.0",
+    "author": "yakin",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./YakinProfileWidget.qml",
+    "icon": "sports_esports"
+}
