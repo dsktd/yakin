@@ -10655,6 +10655,7 @@ dependencies = [
  "regex",
  "serde_json",
  "tokio",
+ "usvg 0.48.1",
  "wgpu 30.0.1",
  "yakin-core",
  "yakin-ipc",

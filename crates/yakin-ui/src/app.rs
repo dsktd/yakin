@@ -4,12 +4,14 @@ use dioxus::prelude::*;
 use yakin_core::state::Button;
 use yakin_core::state::ControllerState;
 
+use crate::components::switch::Switch;
 use crate::components::tabs::TabContent;
 use crate::components::tabs::TabList;
 use crate::components::tabs::TabTrigger;
 use crate::components::tabs::Tabs;
 use crate::daemon::Daemon;
 use crate::drawing::Drawing;
+use crate::drawing::Side;
 use crate::editor::Editor;
 use crate::editor::EditorPage;
 use crate::live::Live;
@@ -47,6 +49,7 @@ pub fn App() -> Element {
     let mut selected = use_signal(|| None::<Button>);
     // Whether the model turns with the controller: for this window only, as the tab is
     let motion = use_signal(|| true);
+    let mut side = use_signal(Side::default);
     use_hook(|| {
         let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
         spawn(async move {
@@ -96,7 +99,12 @@ pub fn App() -> Element {
                             }
                         } else {
                             TabContent { value: "live", index: 0usize, id: "controller",
-                                Drawing { state, yielded: yielded.is_some() }
+                                label { class: "inline",
+                                    Switch { checked: Some(side() == Side::Back),
+                                        on_checked_change: move |back: bool| side.set(if back { Side::Back } else { Side::Front }) }
+                                    " Back"
+                                }
+                                Drawing { state, yielded: yielded.is_some(), side: side() }
                             }
                         }
                     }

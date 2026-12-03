@@ -28,6 +28,7 @@ anyrender = "0.14" # https://github.com/DioxusLabs/blitz
 blitz-dom = { version = "=0.3.0-beta.4", default-features = false, features = ["custom-widget"] }
 blitz-traits = "=0.3.0-beta.4"
 peniko = "0.6.1"
+usvg = { version = "0.48.1", default-features = false } # https://github.com/linebender/resvg; the version Blitz parses SVG with
 wgpu = "30.0.1" # https://github.com/gfx-rs/wgpu
 
 [dev-dependencies]
